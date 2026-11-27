@@ -1,0 +1,24 @@
+<section class="banner" aria-labelledby="stack-banner-title">
+  <h2 id="stack-banner-title" class="banner__title label">Tecnologías con las que trabajo</h2>
+
+  <div class="banner__viewport">
+    <div class="banner__track">
+      <ul class="banner__list" aria-labelledby="stack-banner-title">
+        @for (item of items(); track item.name) {
+          <li class="banner__item">
+            <span class="banner__icon" [style.--icon]="'url(/icons/stack/' + item.icon + '.svg)'" aria-hidden="true"></span>
+            {{ item.name }}
+          </li>
+        }
+      </ul>
+      <ul class="banner__list banner__list--copy" aria-hidden="true">
+        @for (item of items(); track item.name) {
+          <li class="banner__item">
+            <span class="banner__icon" [style.--icon]="'url(/icons/stack/' + item.icon + '.svg)'"></span>
+            {{ item.name }}
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>

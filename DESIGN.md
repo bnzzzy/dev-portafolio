@@ -105,9 +105,9 @@ Dirección "Ingeniería editorial" (elegida el 2026-11-13 entre tres propuestas)
 
 ## Estructura del inicio
 
-1. Hero: titular grande (`SITE.headline`, máx. 14ch) y debajo, separados por una línea, nombre + rol + bio a la izquierda y a la derecha la acción principal (Contactar, o Descargar CV si existe `cvUrl`), el estado y los enlaces a GitHub y LinkedIn.
-   Cierra con la franja de datos (`facts`): puestos, certificaciones, tecnologías y año de titulación, todos contados desde `site.config.ts`.
-2. Experiencia: el logro marcado `featured` va destacado en una tarjeta (título del sistema y resultado en el acento); el resto en dos columnas, en orden cronológico. Va primero porque es la evidencia más fuerte.
+1. Hero (sin titular de tesis, quitado el 2026-11-27): estado de disponibilidad en píldora, nombre como `<h1>`, rol en el acento, bio, acciones y perfiles. Cierra con la franja de datos (`facts`): puestos, certificaciones, tecnologías y año de titulación, todos contados desde `site.config.ts`.
+   Debajo, el banner de stack (`app-stack-banner`, datos en `SITE.stackBanner`, íconos de Simple Icons en `public/icons/stack/`): cinta en loop, en un solo tono que pasa al acento en hover; se pausa con el mouse y queda quieta en varias filas con `prefers-reduced-motion`.
+2. Experiencia: línea de tiempo en orden cronológico (fecha a la izquierda, tarjeta a la derecha). El puesto marcado `featured` lleva el hito relleno y un recuadro "Logro destacado" con `headline` y `outcome`.
 3. Proyectos: con un solo destacado se muestra a ancho completo; con varios, grilla de 2 columnas. Filtros solo con 4 o más proyectos.
 4. Perfil: una sola sección con pestañas accesibles (patrón ARIA tabs, flechas/Inicio/Fin): Stack (agrupado por área), Competencias (cada una con su respaldo del CV) y Formación. Mantiene el inicio corto en móvil.
 5. Código reciente en GitHub: solo con `SITE.minRepos` (3) o más repos públicos; la misma regla decide si /repositorios vuelve al menú.
@@ -116,8 +116,8 @@ Dirección "Ingeniería editorial" (elegida el 2026-11-13 entre tres propuestas)
 ## Componentes
 
 - **Botones:** radio `--radius` (0.5rem), mínimo 44px de alto. El header de escritorio lleva "Contactar" como botón primario. Primario relleno `--primary`; ghost con superficie un tono más claro que su contenedor.
-- **Tarjeta de proyecto:** etiqueta de estado sobre el título, un solo enlace al detalle ("Ver caso"); demo y código como acciones secundarias. Sin imagen no se inventa una: la tarjeta queda solo con texto. Las imágenes son capturas reales o diagramas (SVG) del sistema, nunca ilustraciones decorativas.
-- **Grillas de proyectos:** `align-items: start`; una tarjeta sin imagen no se estira a la altura de su vecina.
+- **Tarjeta de proyecto:** estructura fija para todas: portada 16:9 (captura real o, sin imagen, una portada tipográfica con la inicial y el stack sobre la grilla; nunca una ilustración inventada), etiqueta de estado sobre la portada, título, resumen recortado a 3 líneas, tags y un pie con "Ver caso" y botones de ícono para demo y código. Toda la tarjeta enlaza al caso (enlace estirado del título); las métricas viven en el detalle.
+- **Grillas de proyectos:** `align-items: stretch`, 3 columnas en escritorio: tarjetas de la misma altura por fila.
 - **Experiencia:** la línea en negrita (`outcome`) es solo para resultados reales; la tecnología va en el resumen.
 - **Detalle de proyecto:** sin imagen, texto a la izquierda y ficha (métricas y acciones) a la derecha. Termina con "Siguiente proyecto" y un bloque de contacto.
 - **Tarjeta de repo:** toda la tarjeta es un enlace; estrellas y forks se ocultan cuando son 0, y la descripción cuando no existe.

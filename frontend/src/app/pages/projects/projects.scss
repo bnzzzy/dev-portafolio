@@ -42,13 +42,9 @@
   }
 }
 
-// Proyectos: tarjetas grandes, máximo 2 columnas
+// Tarjetas uniformes: misma estructura y misma altura por fila
 .project-grid {
-  align-items: start;
-
-  @media (min-width: 1024px) {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  align-items: stretch;
 }
 
 .more-code a {

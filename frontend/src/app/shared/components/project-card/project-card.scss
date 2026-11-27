@@ -1,8 +1,12 @@
 :host {
   display: block;
+  height: 100%;
 }
 
+// Toda la tarjeta lleva al caso: el enlace del título se estira sobre ella
+// (patrón "stretched link"); demo y código quedan encima con su propio clic.
 .project {
+  position: relative;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -12,150 +16,209 @@
   overflow: hidden;
   transition:
     border-color 0.2s,
-    box-shadow 0.2s;
+    box-shadow 0.2s,
+    transform 0.2s;
 
   &:hover {
-    border-color: rgb(var(--primary-rgb) / 0.35);
+    border-color: rgb(var(--primary-rgb) / 0.4);
     box-shadow: var(--shadow-raised);
+    transform: translateY(-2px);
+  }
+
+  &:has(.project__link:focus-visible) {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
   }
 }
 
+// ---------- Portada (misma proporción en todas las tarjetas) ----------
 .project__media {
-  aspect-ratio: 16 / 10;
-  background: var(--surface-highest);
-  overflow: hidden;
-
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--surface-low);
   border-bottom: 1px solid var(--surface-high);
+  overflow: hidden;
 
   img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: top left;
     transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 
     .project:hover & {
-      transform: scale(1.025);
+      transform: scale(1.03);
     }
   }
 }
 
+.project__cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem;
+  background-image:
+    linear-gradient(to right, rgb(var(--primary-rgb) / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--primary-rgb) / 0.08) 1px, transparent 1px),
+    linear-gradient(135deg, var(--surface-high), var(--surface-lowest));
+  background-size:
+    32px 32px,
+    32px 32px,
+    100% 100%;
+}
+
+.project__cover-mark {
+  align-self: flex-end;
+  font-size: 4.5rem;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  color: rgb(var(--primary-rgb) / 0.35);
+}
+
+.project__cover-stack {
+  color: var(--on-surface-variant);
+}
+
+.project__highlight {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgb(var(--primary-rgb) / 0.35);
+  background: rgb(var(--surface-rgb) / 0.85);
+  backdrop-filter: blur(8px);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+// ---------- Cuerpo ----------
 .project__body {
   flex: 1;
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
-  padding: 1.25rem;
-}
-
-.project__head {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-sm);
+  padding: 1.25rem 1.25rem 1rem;
 }
 
 .project__title {
-  font-size: 20px;
+  font-size: 19px;
   line-height: 26px;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 
-.project__highlight {
-  flex-shrink: 0;
-  padding: 0.125rem 0.5rem;
-  border-radius: var(--radius-sm);
-  font-weight: 600;
-  color: var(--tertiary);
-  background: var(--primary-tint);
+.project__link {
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+// Resúmenes a 3 líneas: todas las tarjetas mantienen el mismo ritmo
+.project__summary {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .project__tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.375rem;
-  margin: 0;
+  margin: auto 0 0;
   padding: 0;
   list-style: none;
 }
 
-.project__metrics {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-  gap: var(--space-sm);
-  margin: 0;
+// ---------- Pie ----------
+.project__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-height: 3.5rem;
+  padding: 0.5rem 0.75rem 0.5rem 1.25rem;
+  border-top: 1px solid var(--surface-high);
+}
 
-  div {
-    display: flex;
-    flex-direction: column;
-    gap: 0.125rem;
-    padding: 0.5rem 0.75rem;
-    border-radius: var(--radius);
-    background: var(--surface-low);
-  }
+.project__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary);
 
-  dd {
-    margin: 0;
+  .icon {
+    font-size: 18px;
+    transition: transform 0.2s;
+
+    .project:hover & {
+      transform: translateX(3px);
+    }
   }
 }
 
-.project__actions {
+.project__ext {
+  position: relative;
+  z-index: 2; // por encima del enlace estirado
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm);
-  margin-top: auto;
-  padding-top: var(--space-xs);
+  gap: 0.25rem;
+}
 
-  .btn {
-    flex: 1 1 auto;
+.project__icon-btn {
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius);
+  color: var(--on-surface-variant);
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+
+  .icon {
+    font-size: 19px;
   }
 
-  // La tarjeta ya es surface-container: los secundarios van un tono más claro
-  .btn--ghost {
+  &:hover {
+    color: var(--on-surface);
     background: var(--surface-high);
-
-    &:hover {
-      background: var(--surface-highest);
-    }
   }
 }
 
 // ---------- Variante ancha (un solo proyecto destacado) ----------
-:host(.wide) {
-  .project__body {
-    padding: 1.5rem;
+:host(.wide) .project {
+  @media (min-width: 1024px) {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    grid-template-rows: 1fr auto;
 
-    @media (min-width: 1024px) {
-      padding: 2rem;
+    .project__media {
+      grid-row: 1 / -1;
+      aspect-ratio: auto;
+      border-bottom: 0;
+      border-right: 1px solid var(--surface-high);
     }
-  }
 
-  .project__title {
-    font-size: 24px;
-    line-height: 30px;
-  }
-
-  .project__body > p {
-    max-width: 44rem;
-  }
-
-  .project__actions .btn {
-    @media (min-width: 640px) {
-      flex: 0 0 auto;
-      padding-inline: 1.25rem;
+    .project__body {
+      padding: 2rem 2rem 1rem;
     }
-  }
 
-  // Con imagen: imagen a la izquierda, texto a la derecha
-  .project--has-media {
-    @media (min-width: 1024px) {
-      display: grid;
-      grid-template-columns: 1.1fr 1fr;
-
-      .project__media {
-        aspect-ratio: auto;
-        min-height: 100%;
-      }
+    .project__title {
+      font-size: 24px;
+      line-height: 30px;
     }
   }
 }

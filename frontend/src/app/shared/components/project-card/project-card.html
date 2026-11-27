@@ -1,21 +1,27 @@
 @let p = project();
 
-<article class="project" [class.project--has-media]="p.image">
-  @if (p.image) {
-    <div class="project__media">
+<article class="project">
+  <!-- Portada: captura real o, si no hay, una portada tipográfica con el stack (no una imagen inventada) -->
+  <div class="project__media">
+    @if (p.image) {
       <img [src]="p.image" alt="" loading="lazy" />
-    </div>
-  }
+    } @else {
+      <div class="project__cover" aria-hidden="true">
+        <span class="project__cover-mark">{{ p.title.charAt(0) }}</span>
+        <span class="project__cover-stack code">{{ p.tags.slice(0, 3).join(' · ') }}</span>
+      </div>
+    }
+    @if (p.highlight) {
+      <span class="project__highlight label">{{ p.highlight }}</span>
+    }
+  </div>
 
   <div class="project__body">
-    <div class="project__head">
-      @if (p.highlight) {
-        <span class="project__highlight label">{{ p.highlight }}</span>
-      }
-      <h3 class="project__title">{{ p.title }}</h3>
-    </div>
+    <h3 class="project__title">
+      <a class="project__link" [routerLink]="['/proyectos', p.slug]">{{ p.title }}</a>
+    </h3>
 
-    <p class="muted">{{ p.summary }}</p>
+    <p class="project__summary muted">{{ p.summary }}</p>
 
     @if (p.tags.length) {
       <ul class="project__tags" aria-label="Tecnologías">
@@ -24,34 +30,25 @@
         }
       </ul>
     }
+  </div>
 
-    @if (p.metrics?.length) {
-      <dl class="project__metrics">
-        @for (m of p.metrics; track m.label) {
-          <div>
-            <dt class="label muted">{{ m.label }}</dt>
-            <dd class="code">{{ m.value }}</dd>
-          </div>
-        }
-      </dl>
-    }
-
-    <div class="project__actions">
-      <a class="btn btn--primary" [routerLink]="['/proyectos', p.slug]">
-        Ver caso<span class="sr-only">: {{ p.title }}</span>
-      </a>
+  <footer class="project__footer">
+    <span class="project__more" aria-hidden="true">
+      Ver caso <span class="icon">arrow_forward</span>
+    </span>
+    <div class="project__ext">
       @if (p.demoUrl) {
-        <a class="btn btn--ghost" [href]="p.demoUrl" target="_blank" rel="noopener">
-          <span class="icon" aria-hidden="true">open_in_new</span> Demo
-          <span class="sr-only">(abre en una pestaña nueva)</span>
+        <a class="project__icon-btn" [href]="p.demoUrl" target="_blank" rel="noopener" title="Demo en vivo">
+          <span class="icon" aria-hidden="true">open_in_new</span>
+          <span class="sr-only">Demo de {{ p.title }} (abre en una pestaña nueva)</span>
         </a>
       }
       @if (p.repoUrl) {
-        <a class="btn btn--ghost" [href]="p.repoUrl" target="_blank" rel="noopener">
-          <span class="brand-icon brand-icon--github" aria-hidden="true"></span> Código
-          <span class="sr-only">(abre GitHub en una pestaña nueva)</span>
+        <a class="project__icon-btn" [href]="p.repoUrl" target="_blank" rel="noopener" title="Código en GitHub">
+          <span class="brand-icon brand-icon--github" aria-hidden="true"></span>
+          <span class="sr-only">Código de {{ p.title }} en GitHub (abre en una pestaña nueva)</span>
         </a>
       }
     </div>
-  </div>
+  </footer>
 </article>

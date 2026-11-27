@@ -1,53 +1,46 @@
 <div class="page">
   <!-- ============ HERO ============ -->
   <section class="hero" aria-labelledby="hero-title">
-    <h1 id="hero-title" class="hero__headline">
-      {{ site.headline.before }} <span class="accent">{{ site.headline.accent }}</span>.
-    </h1>
+    @if (site.availability.open) {
+      <p class="hero__status label">
+        <span class="dot dot--pulse" aria-hidden="true"></span>
+        <span><b>{{ site.availability.long }}</b> · {{ site.location }}</span>
+      </p>
+    }
 
-    <div class="hero__row">
-      <div class="hero__intro">
-        <p class="hero__who"><b>{{ site.name }}</b> · {{ site.role }}</p>
-        <p class="hero__bio muted">{{ site.bio }}</p>
-      </div>
+    <h1 id="hero-title" class="hero__name">{{ site.name }}</h1>
+    <p class="hero__role">{{ site.role }}</p>
+    <p class="hero__bio muted">{{ site.bio }}</p>
 
-      <div class="hero__side">
-        <div class="hero__actions">
-          @if (site.cvUrl) {
-            <a class="btn btn--primary" [href]="site.cvUrl" download>
-              <span class="icon" aria-hidden="true">download</span> Descargar CV
-            </a>
-            <a class="btn btn--ghost" routerLink="/contacto">Contactar</a>
-          } @else {
-            <a class="btn btn--primary" routerLink="/contacto">Contactar</a>
-            <a class="btn btn--ghost" routerLink="/proyectos">Ver proyectos</a>
-          }
-        </div>
-
-        @if (site.availability.open) {
-          <p class="hero__status label">
-            <span class="dot dot--pulse" aria-hidden="true"></span>
-            <span><b>{{ site.availability.long }}</b> · {{ site.location }}</span>
-          </p>
+    <div class="hero__cta">
+      <div class="hero__actions">
+        @if (site.cvUrl) {
+          <a class="btn btn--primary" [href]="site.cvUrl" download>
+            <span class="icon" aria-hidden="true">download</span> Descargar CV
+          </a>
+          <a class="btn btn--ghost" routerLink="/contacto">Contactar</a>
+        } @else {
+          <a class="btn btn--primary" routerLink="/contacto">Contactar</a>
+          <a class="btn btn--ghost" routerLink="/proyectos">Ver proyectos</a>
         }
-
-        <ul class="hero__links" aria-label="Perfiles">
-          <li>
-            <a class="profile-link" [href]="site.github.url" target="_blank" rel="noopener">
-              <span class="brand-icon brand-icon--github" aria-hidden="true"></span> GitHub
-              <span class="icon" aria-hidden="true">arrow_outward</span>
-              <span class="sr-only">(abre en una pestaña nueva)</span>
-            </a>
-          </li>
-          <li>
-            <a class="profile-link" [href]="site.linkedin.url" target="_blank" rel="noopener">
-              <span class="brand-icon brand-icon--linkedin" aria-hidden="true"></span> LinkedIn
-              <span class="icon" aria-hidden="true">arrow_outward</span>
-              <span class="sr-only">(abre en una pestaña nueva)</span>
-            </a>
-          </li>
-        </ul>
       </div>
+
+      <ul class="hero__links" aria-label="Perfiles">
+        <li>
+          <a class="profile-link" [href]="site.github.url" target="_blank" rel="noopener">
+            <span class="brand-icon brand-icon--github" aria-hidden="true"></span> GitHub
+            <span class="icon" aria-hidden="true">arrow_outward</span>
+            <span class="sr-only">(abre en una pestaña nueva)</span>
+          </a>
+        </li>
+        <li>
+          <a class="profile-link" [href]="site.linkedin.url" target="_blank" rel="noopener">
+            <span class="brand-icon brand-icon--linkedin" aria-hidden="true"></span> LinkedIn
+            <span class="icon" aria-hidden="true">arrow_outward</span>
+            <span class="sr-only">(abre en una pestaña nueva)</span>
+          </a>
+        </li>
+      </ul>
     </div>
 
     <!-- Datos del CV, contados desde site.config (nada escrito a mano) -->
@@ -61,6 +54,9 @@
     </dl>
   </section>
 
+  <!-- ============ BANNER DE STACK ============ -->
+  <app-stack-banner [items]="site.stackBanner" />
+
   <!-- ============ EXPERIENCIA ============ -->
   @if (site.experience.length) {
     <section id="experiencia" aria-labelledby="experience-title">
@@ -68,38 +64,34 @@
         <h2 id="experience-title" class="headline-md section-title"><span class="section-num" aria-hidden="true">01</span>Experiencia</h2>
       </div>
 
-      <!-- El logro principal va destacado; el resto en orden cronológico -->
-      @for (job of featuredJobs; track job.company + job.period) {
-        <article class="job-key">
-          <p class="job-key__meta label muted">{{ job.period }} · {{ job.role }}, {{ job.company }}</p>
-          <h3 class="job-key__title">{{ job.headline }}</h3>
-          @if (job.outcome) {
-            <p class="job-key__outcome"><b>{{ job.outcome }}</b></p>
-          }
-          <p class="muted">{{ job.summary }}</p>
-          @if (job.tags?.length) {
-            <ul class="tag-list" aria-label="Tecnologías">
-              @for (tag of job.tags; track tag) {
-                <li class="chip">{{ tag }}</li>
+      <!-- Línea de tiempo en orden cronológico; el logro principal va resaltado en su lugar -->
+      <ol class="timeline">
+        @for (job of site.experience; track job.company + job.period) {
+          <li class="timeline__item" [class.timeline__item--featured]="job.featured">
+            <p class="timeline__when label">{{ job.period }}</p>
+            <article class="timeline__card">
+              <header class="timeline__head">
+                <h3 class="timeline__role">{{ job.role }}</h3>
+                <p class="timeline__company">{{ job.company }}</p>
+              </header>
+              @if (job.featured && job.headline) {
+                <div class="timeline__highlight">
+                  <span class="timeline__badge label">Logro destacado</span>
+                  <p class="timeline__headline">{{ job.headline }}</p>
+                  @if (job.outcome) {
+                    <p class="timeline__outcome"><span class="icon" aria-hidden="true">check_circle</span> {{ job.outcome }}</p>
+                  }
+                </div>
               }
-            </ul>
-          }
-        </article>
-      }
-
-      <ol class="jobs">
-        @for (job of otherJobs; track job.company + job.period) {
-          <li class="job">
-            <p class="job__when label muted">{{ job.period }}</p>
-            <h3 class="job__title">{{ job.role }} <span class="job__company">· {{ job.company }}</span></h3>
-            <p class="muted">{{ job.summary }}</p>
-            @if (job.tags?.length) {
-              <ul class="tag-list" aria-label="Tecnologías">
-                @for (tag of job.tags; track tag) {
-                  <li class="chip">{{ tag }}</li>
-                }
-              </ul>
-            }
+              <p class="muted">{{ job.summary }}</p>
+              @if (job.tags?.length) {
+                <ul class="tag-list" aria-label="Tecnologías">
+                  @for (tag of job.tags; track tag) {
+                    <li class="chip">{{ tag }}</li>
+                  }
+                </ul>
+              }
+            </article>
           </li>
         }
       </ol>

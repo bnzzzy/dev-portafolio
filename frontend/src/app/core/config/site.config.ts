@@ -119,6 +119,31 @@ export const SITE = {
     },
   ] satisfies { area: string; items: string[] }[],
 
+  // Banner de tecnologías del inicio. icon = archivo en frontend/public/icons/stack (Simple Icons, CC0)
+  stackBanner: [
+    { name: 'Java', icon: 'openjdk' },
+    { name: 'Spring Boot', icon: 'springboot' },
+    { name: 'Python', icon: 'python' },
+    { name: 'FastAPI', icon: 'fastapi' },
+    { name: 'Flask', icon: 'flask' },
+    { name: 'Pandas', icon: 'pandas' },
+    { name: 'PostgreSQL', icon: 'postgresql' },
+    { name: 'MySQL', icon: 'mysql' },
+    { name: 'TypeScript', icon: 'typescript' },
+    { name: 'JavaScript', icon: 'javascript' },
+    { name: 'Angular', icon: 'angular' },
+    { name: 'React', icon: 'react' },
+    { name: 'Flutter', icon: 'flutter' },
+    { name: 'Docker', icon: 'docker' },
+    { name: 'Linux', icon: 'linux' },
+    { name: 'Git', icon: 'git' },
+    { name: 'Jenkins', icon: 'jenkins' },
+    { name: 'GitLab CI', icon: 'gitlab' },
+    { name: 'Google Cloud', icon: 'googlecloud' },
+    { name: 'JWT', icon: 'jsonwebtokens' },
+    { name: 'HTML5', icon: 'html5' },
+  ] satisfies { name: string; icon: string }[],
+
   // Habilidades profesionales, cada una con un hecho concreto que la respalda
   softSkills: [
     {

@@ -9,12 +9,13 @@ import { ContactCta } from '../../shared/components/contact-cta/contact-cta';
 import { Education } from '../../shared/components/education/education';
 import { ProjectCard } from '../../shared/components/project-card/project-card';
 import { RepoCard } from '../../shared/components/repo-card/repo-card';
+import { StackBanner } from '../../shared/components/stack-banner/stack-banner';
 
 type ProfileTab = 'stack' | 'competencias' | 'formacion';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, ProjectCard, RepoCard, ContactCta, Education],
+  imports: [RouterLink, ProjectCard, RepoCard, ContactCta, Education, StackBanner],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
@@ -44,10 +45,6 @@ export class Home {
     const list = this.projects();
     return list ? list.filter((p) => p.featured) : list;
   });
-
-  // Experiencia: el logro principal va destacado; el resto, en orden cronológico
-  protected readonly featuredJobs = SITE.experience.filter((j) => j.featured);
-  protected readonly otherJobs = SITE.experience.filter((j) => !j.featured);
 
   // Franja de datos del hero: todo se cuenta desde SITE, así no queda desactualizado
   protected readonly facts = [
