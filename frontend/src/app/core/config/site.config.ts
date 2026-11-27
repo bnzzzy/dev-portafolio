@@ -22,7 +22,7 @@ export const SITE = {
   // Titular del inicio. Debe poder respaldarse con la experiencia (la app de RRHH quedó en uso).
   headline: { before: 'Software que se usa en', accent: 'operación real' },
   bio: 'Desarrollo de APIs y microservicios con Java (Spring Boot) y Python, interfaces con Angular y React, procesos ETL y automatización de procesos, con despliegue en Docker sobre Linux. Experiencia en el sector logístico.',
-  logo: '/logo.svg', // monograma <B> del header
+  logo: '/logo.svg?v=2', // monograma <B> del header
   avatar: null as string | null, // ej: '/avatar.jpg' (ponlo en frontend/public)
 
   availability: {
