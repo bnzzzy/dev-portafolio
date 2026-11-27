@@ -10,7 +10,7 @@
   }
 
   padding-top: env(safe-area-inset-top, 0px);
-  background: rgba(15, 17, 21, 0.85);
+  background: rgb(var(--surface-rgb) / 0.85);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--nav-border);
@@ -102,5 +102,17 @@
       box-shadow: inset 0 -2px 0 var(--primary);
       border-radius: 0;
     }
+  }
+}
+
+// Acción principal siempre a mano en escritorio (en móvil está en la barra inferior)
+.header__cta {
+  display: none;
+  padding: 0.5rem 1.125rem;
+  font-size: 14px;
+
+  @media (min-width: 1024px) {
+    display: inline-flex;
+    margin-left: var(--space-sm);
   }
 }

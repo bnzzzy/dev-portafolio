@@ -3,7 +3,9 @@
   gap: 1rem;
   padding: 1.25rem;
   border-radius: var(--radius-xl);
-  background: var(--surface-container);
+  background:
+    linear-gradient(to right, var(--primary), transparent 60%) top / 100% 2px no-repeat,
+    var(--surface-container);
   border: 1px solid var(--surface-high);
 
   // En escritorio: texto a la izquierda, botones a la derecha

@@ -49,6 +49,17 @@ export class Home {
   protected readonly featuredJobs = SITE.experience.filter((j) => j.featured);
   protected readonly otherJobs = SITE.experience.filter((j) => !j.featured);
 
+  // Franja de datos del hero: todo se cuenta desde SITE, así no queda desactualizado
+  protected readonly facts = [
+    { value: String(SITE.experience.length), label: 'Puestos en desarrollo y automatización' },
+    {
+      value: String(SITE.cloudCertifications.length + SITE.education.certifications.length),
+      label: 'Certificaciones · Google Cloud y Duoc UC',
+    },
+    { value: String(SITE.skills.reduce((n, g) => n + g.items.length, 0)), label: 'Tecnologías en el stack' },
+    { value: SITE.education.period.split('–').pop()!.trim(), label: SITE.education.degree + ', ' + SITE.education.institution },
+  ];
+
   // Pestañas de la sección Perfil
   protected readonly tabs = [
     { id: 'stack', label: 'Stack' },

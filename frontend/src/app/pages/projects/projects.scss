@@ -37,7 +37,7 @@
 
   &.active {
     color: var(--secondary);
-    border-color: rgba(61, 214, 192, 0.45);
+    border-color: rgb(var(--primary-rgb) / 0.45);
     background: var(--primary-tint);
   }
 }

@@ -202,7 +202,7 @@
   min-height: 36px;
   padding: 0.375rem 0.75rem;
   border-radius: var(--radius-full);
-  background: rgba(15, 17, 21, 0.88);
+  background: rgb(var(--surface-rgb) / 0.88);
   color: var(--on-surface);
 
   .icon {

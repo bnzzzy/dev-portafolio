@@ -4,25 +4,27 @@
 // =============================================================
 
 :root {
-  // Superficies (gris neutro, de más oscura a más clara)
-  --surface: #0f1115;
-  --surface-lowest: #0a0b0e;
-  --surface-low: #14171c;
-  --surface-container: #181c22;
-  --surface-high: #20252c;
-  --surface-highest: #2a3038;
+  // Superficies (azul pizarra, de más oscura a más clara)
+  --surface: #0a0f1c;
+  --surface-rgb: 10 15 28; // para fondos translúcidos: rgb(var(--surface-rgb) / 0.85)
+  --surface-lowest: #060a14;
+  --surface-low: #0e1424;
+  --surface-container: #121a2d;
+  --surface-high: #1a2338;
+  --surface-highest: #243049;
 
   // Texto
-  --on-surface: #e6e7ea;
-  --on-surface-variant: #a3a9b4;
-  --outline: #8a909b;
-  --outline-variant: #333842;
+  --on-surface: #e5e9f0;
+  --on-surface-variant: #9aa6b8;
+  --outline: #7d8aa0;
+  --outline-variant: #2c3852;
 
-  // Acento único: turquesa. Acción principal, enlaces, foco, estado y "activo".
-  --primary: #3dd6c0;
-  --primary-hover: #6fe3d2;
-  --on-primary: #062521;
-  --primary-tint: rgba(61, 214, 192, 0.14);
+  // Acento único: azul. Acción principal, enlaces, foco, estado y "activo".
+  --primary: #5b9dff;
+  --primary-rgb: 91 157 255;
+  --primary-hover: #84b6ff;
+  --on-primary: #041026;
+  --primary-tint: rgb(var(--primary-rgb) / 0.14);
   --secondary: var(--primary);
   --tertiary: var(--primary);
   --error: #ffb4ab;
@@ -103,7 +105,7 @@ body {
 }
 
 ::selection {
-  background: rgba(61, 214, 192, 0.3);
+  background: rgb(var(--primary-rgb) / 0.3);
   color: var(--on-surface);
 }
 
@@ -373,7 +375,7 @@ textarea {
   padding: 1rem;
   border-radius: var(--radius-lg);
   background: var(--surface-container);
-  border: 1px solid transparent;
+  border: 1px solid var(--surface-high);
   transition:
     background-color 0.2s,
     border-color 0.2s,
@@ -383,7 +385,7 @@ textarea {
 a.card:hover,
 .card--interactive:hover {
   background: var(--surface-high);
-  border-color: rgba(61, 214, 192, 0.25);
+  border-color: rgb(var(--primary-rgb) / 0.25);
   box-shadow: var(--shadow-raised);
 }
 
@@ -393,6 +395,38 @@ a.card:hover,
   justify-content: space-between;
   gap: var(--space-md);
   margin-bottom: var(--space-lg);
+
+  @media (min-width: 1024px) {
+    margin-bottom: var(--space-xl);
+  }
+}
+
+// Título de sección numerado ("01 Experiencia ————"): el índice en mono y una
+// línea que llena el resto del ancho ordenan el recorrido del inicio.
+.section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  flex: 1;
+  min-width: 0;
+
+  &::after {
+    content: '';
+    flex: 1;
+    align-self: center;
+    height: 1px;
+    min-width: 2rem;
+    background: var(--surface-highest);
+  }
+}
+
+.section-num {
+  font-family: var(--font-mono);
+  font-size: 0.5em;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--primary);
+  transform: translateY(-0.15em);
 }
 
 // Enlace "Ver todos" al final del encabezado de sección (área táctil de 44px)
@@ -439,7 +473,7 @@ a.card:hover,
   min-height: 44px;
   padding: 0.625rem 1.25rem;
   border: 1px solid transparent;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   font-weight: 600;
   font-size: 15px;
   cursor: pointer;
@@ -475,11 +509,12 @@ a.card:hover,
 
 .btn--ghost {
   background: var(--surface-container);
+  border-color: var(--outline-variant);
   color: var(--on-surface);
 
   &:hover {
     background: var(--surface-high);
-    border-color: var(--secondary);
+    border-color: var(--primary);
   }
 }
 

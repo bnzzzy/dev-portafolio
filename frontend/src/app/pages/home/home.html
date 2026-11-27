@@ -49,13 +49,23 @@
         </ul>
       </div>
     </div>
+
+    <!-- Datos del CV, contados desde site.config (nada escrito a mano) -->
+    <dl class="facts">
+      @for (fact of facts; track fact.label) {
+        <div class="facts__item">
+          <dt class="facts__label">{{ fact.label }}</dt>
+          <dd class="facts__value">{{ fact.value }}</dd>
+        </div>
+      }
+    </dl>
   </section>
 
   <!-- ============ EXPERIENCIA ============ -->
   @if (site.experience.length) {
     <section id="experiencia" aria-labelledby="experience-title">
       <div class="section-head">
-        <h2 id="experience-title" class="headline-md">Experiencia</h2>
+        <h2 id="experience-title" class="headline-md section-title"><span class="section-num" aria-hidden="true">01</span>Experiencia</h2>
       </div>
 
       <!-- El logro principal va destacado; el resto en orden cronológico -->
@@ -99,7 +109,7 @@
   <!-- ============ PROYECTOS ============ -->
   <section id="proyectos" aria-labelledby="projects-title">
     <div class="section-head">
-      <h2 id="projects-title" class="headline-md">Proyectos</h2>
+      <h2 id="projects-title" class="headline-md section-title"><span class="section-num" aria-hidden="true">02</span>Proyectos</h2>
       <a class="see-all" routerLink="/proyectos">
         Ver todos <span class="icon" aria-hidden="true">chevron_right</span>
       </a>
@@ -137,7 +147,7 @@
   <!-- ============ PERFIL (stack, competencias y formación en pestañas) ============ -->
   <section id="perfil" aria-labelledby="perfil-title">
     <div class="section-head">
-      <h2 id="perfil-title" class="headline-md">Perfil</h2>
+      <h2 id="perfil-title" class="headline-md section-title"><span class="section-num" aria-hidden="true">03</span>Perfil</h2>
     </div>
 
     <div class="tabs" role="tablist" aria-labelledby="perfil-title">
@@ -194,7 +204,7 @@
   @if ((repos()?.length ?? 0) >= site.minRepos) {
     <section id="codigo" aria-labelledby="repos-title">
       <div class="section-head">
-        <h2 id="repos-title" class="headline-md">Código reciente en GitHub</h2>
+        <h2 id="repos-title" class="headline-md section-title"><span class="section-num" aria-hidden="true">04</span>Código reciente en GitHub</h2>
         <a class="see-all" routerLink="/repositorios">
           Ver todos <span class="icon" aria-hidden="true">chevron_right</span>
         </a>

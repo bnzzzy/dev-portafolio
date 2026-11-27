@@ -1,20 +1,20 @@
 ---
 name: Ingeniería editorial
 colors:
-  surface: '#0f1115'
-  surface-lowest: '#0a0b0e'
-  surface-low: '#14171c'
-  surface-container: '#181c22'
-  surface-high: '#20252c'
-  surface-highest: '#2a3038'
-  on-surface: '#e6e7ea'
-  on-surface-variant: '#a3a9b4'
-  outline: '#8a909b'
-  outline-variant: '#333842'
-  primary: '#3dd6c0'
-  primary-hover: '#6fe3d2'
-  on-primary: '#062521'
-  primary-tint: 'rgba(61, 214, 192, 0.14)'
+  surface: '#0a0f1c'
+  surface-lowest: '#060a14'
+  surface-low: '#0e1424'
+  surface-container: '#121a2d'
+  surface-high: '#1a2338'
+  surface-highest: '#243049'
+  on-surface: '#e5e9f0'
+  on-surface-variant: '#9aa6b8'
+  outline: '#7d8aa0'
+  outline-variant: '#2c3852'
+  primary: '#5b9dff'
+  primary-hover: '#84b6ff'
+  on-primary: '#041026'
+  primary-tint: 'rgb(91 157 255 / 0.14)'
   error: '#ffb4ab'
   linkedin: '#0a66c2'
 typography:
@@ -75,24 +75,25 @@ Dirección "Ingeniería editorial" (elegida el 2026-11-13 entre tres propuestas)
 
 ## Color
 
-- Gris neutro de `--surface` (#0f1115) a `--surface-highest` (#2a3038), sin tinte violeta. Fondo plano.
-- **Un solo acento: turquesa `--primary` (#3dd6c0)**, con `--on-primary` (#062521) como texto encima. Se usa para la acción principal, los enlaces, el foco, el estado "abierto", el "activo" de la navegación y la palabra destacada del titular (`.accent`).
+- Azul pizarra de `--surface` (#0a0f1c) a `--surface-highest` (#243049) (cambio del 2026-11-27, con referencias de portafolios de desarrollo: Brittany Chiang, Linear, Vercel). Fondo plano salvo la grilla tenue del hero.
+- **Un solo acento: azul `--primary` (#5b9dff)**, con `--on-primary` (#041026) como texto encima (contraste 7:1; el acento sobre el fondo, 6.9:1).
+- Para translúcidos se usan `--primary-rgb` y `--surface-rgb`: `rgb(var(--primary-rgb) / 0.25)`. No escribir colores sueltos en los componentes. Se usa para la acción principal, los enlaces, el foco, el estado "abierto", el "activo" de la navegación y la palabra destacada del titular (`.accent`).
 - `--primary-tint` es el fondo suave del acento (pestaña activa, etiquetas de estado, filtros activos).
 - Los chips de tecnología son neutros (superficie y borde gris): el acento queda reservado para lo accionable y lo positivo.
 - `--secondary` y `--tertiary` existen solo como alias de `--primary` por compatibilidad; no introducir otros acentos.
-- El logo conserva su violeta original (activo de marca del usuario).
+- El logo usa el acento: degradado azul #9CC3FF → #3B7BF0 (antes violeta).
 
 ## Tipografía
 
 - IBM Plex Sans para todo el texto; IBM Plex Mono solo para datos técnicos (nombres de repos, tags de tecnologías, métricas, código).
 - Cuerpo mínimo 15px en móvil y 16px en escritorio; ningún texto de interfaz bajo 12px.
-- Sin eyebrows ni kickers sobre los títulos: el título habla solo.
+- Sin eyebrows ni kickers sobre los títulos. Los títulos de sección del inicio van numerados (`.section-title` + `.section-num`: "01 Experiencia" con el índice en mono y una línea hasta el borde).
 - `text-wrap: balance` en títulos y `pretty` en párrafos.
 
 ## Elevación y forma
 
 - Una sola forma de elevación: borde de 1px (`--surface-high` / `--surface-highest`). En hover, el borde se aclara; los enlaces-tarjeta usan `--shadow-raised` (sombra real con desplazamiento).
-- Sin halos de color (`glow`) ni degradados decorativos.
+- Sin halos de color (`glow`). Únicos fondos decorativos: la grilla técnica del hero (48 px, 7 % de opacidad, desvanecida) y la línea de acento de 2 px sobre el bloque de contacto.
 - Radios: 0.75rem en tarjetas, 1rem en bloques grandes (CTA, formulario), pill solo en controles pequeños (filtros, estado).
 
 ## Navegación
@@ -105,6 +106,7 @@ Dirección "Ingeniería editorial" (elegida el 2026-11-13 entre tres propuestas)
 ## Estructura del inicio
 
 1. Hero: titular grande (`SITE.headline`, máx. 14ch) y debajo, separados por una línea, nombre + rol + bio a la izquierda y a la derecha la acción principal (Contactar, o Descargar CV si existe `cvUrl`), el estado y los enlaces a GitHub y LinkedIn.
+   Cierra con la franja de datos (`facts`): puestos, certificaciones, tecnologías y año de titulación, todos contados desde `site.config.ts`.
 2. Experiencia: el logro marcado `featured` va destacado en una tarjeta (título del sistema y resultado en el acento); el resto en dos columnas, en orden cronológico. Va primero porque es la evidencia más fuerte.
 3. Proyectos: con un solo destacado se muestra a ancho completo; con varios, grilla de 2 columnas. Filtros solo con 4 o más proyectos.
 4. Perfil: una sola sección con pestañas accesibles (patrón ARIA tabs, flechas/Inicio/Fin): Stack (agrupado por área), Competencias (cada una con su respaldo del CV) y Formación. Mantiene el inicio corto en móvil.
@@ -113,7 +115,7 @@ Dirección "Ingeniería editorial" (elegida el 2026-11-13 entre tres propuestas)
 
 ## Componentes
 
-- **Botones:** píldora (`--radius-full`), mínimo 44px de alto. Primario relleno `--primary`; ghost con superficie un tono más claro que su contenedor.
+- **Botones:** radio `--radius` (0.5rem), mínimo 44px de alto. El header de escritorio lleva "Contactar" como botón primario. Primario relleno `--primary`; ghost con superficie un tono más claro que su contenedor.
 - **Tarjeta de proyecto:** etiqueta de estado sobre el título, un solo enlace al detalle ("Ver caso"); demo y código como acciones secundarias. Sin imagen no se inventa una: la tarjeta queda solo con texto. Las imágenes son capturas reales o diagramas (SVG) del sistema, nunca ilustraciones decorativas.
 - **Grillas de proyectos:** `align-items: start`; una tarjeta sin imagen no se estira a la altura de su vecina.
 - **Experiencia:** la línea en negrita (`outcome`) es solo para resultados reales; la tecnología va en el resumen.
